@@ -1,0 +1,25 @@
+"""
+Requirements file for Data Lake project
+"""
+
+# MinIO and S3 clients
+minio==7.2.7
+boto3==1.34.162
+
+# Database and data processing
+duckdb==0.10.2
+pandas==2.2.2
+numpy==1.26.4
+
+# Additional utilities
+python-dotenv==1.0.1
+requests==2.32.3
+urllib3==2.2.2
+
+# Development and testing
+pytest==8.2.2
+jupyter==1.0.0
+notebook==7.2.1
+
+# Logging and monitoring
+structlog==24.2.0

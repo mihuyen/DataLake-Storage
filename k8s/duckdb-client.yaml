@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: duckdb-query-client
+  namespace: data-lake
+  labels:
+    app: duckdb-client
+spec:
+  containers:
+  - name: duckdb
+    image: python:3.11-slim
+    command: ["/bin/bash", "-c", "sleep 3600"]
+    env:
+    - name: MINIO_ENDPOINT
+      value: minio-service:9000
+    - name: MINIO_ACCESS_KEY
+      valueFrom:
+        secretKeyRef:
+          name: minio-secret
+          key: MINIO_ROOT_USER
+    - name: MINIO_SECRET_KEY
+      valueFrom:
+        secretKeyRef:
+          name: minio-secret
+          key: MINIO_ROOT_PASSWORD
+    volumeMounts:
+    - name: scripts
+      mountPath: /scripts
+    - name: data
+      mountPath: /data
+  volumes:
+  - name: scripts
+    configMap:
+      name: duckdb-scripts
+      defaultMode: 0755
+  - name: data
+    emptyDir: {}
+  restartPolicy: Never

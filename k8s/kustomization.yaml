@@ -1,0 +1,15 @@
+apiVersion: kustomization.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: data-lake
+
+resources:
+  - namespace.yaml
+  - minio-config.yaml
+  - minio-pv.yaml
+  - minio-service.yaml
+  - minio-statefulset.yaml
+
+commonLabels:
+  project: data-lake-minio
+  version: v1.0.0
