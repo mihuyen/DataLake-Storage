@@ -35,6 +35,7 @@ Cài đặt các thư viện Python cần thiết:
 ```bash
 pip install -r requirements.txt
 ```
+<img width="718" height="706" alt="image" src="https://github.com/user-attachments/assets/bfcf72eb-c684-4c85-8349-4669cdf840cf" />
 
 ### Bước 2: Triển khai lên Kubernetes
 Sử dụng script `deploy.ps1` (trên Windows) để tạo các resources trên K8s:
@@ -53,6 +54,9 @@ kubectl port-forward -n data-lake svc/minio-service 9000:9000 9001:9001
 Thông tin đăng nhập MinIO Console (http://localhost:9001):
 *   **User:** `minioadmin`
 *   **Password:** `minioadmin123`
+<img width="1824" height="817" alt="image" src="https://github.com/user-attachments/assets/4e9c46d7-11f7-4993-9cad-7026c1db983a" />
+<img width="1805" height="598" alt="image" src="https://github.com/user-attachments/assets/0f73c37c-d8ed-487c-bfb3-e39e02ebfa78" />
+
 
 ### Bước 4: Chạy Demo (Upload & Query)
 Chạy script Python để upload dữ liệu mẫu và thực hiện truy vấn:
@@ -63,12 +67,22 @@ python scripts/upload_sample_data.py
 ## 5. Kết Quả Demo
 Script `upload_sample_data.py` sẽ thực hiện:
 1.  Tạo bucket `sample-data`.
-2.  Upload các file: `employees.csv`, `products.csv`, `orders.csv`.
+2.  Upload các file: `employees.csv`, `products.csv`, `orders.csv`.<img width="759" height="814" alt="image" src="https://github.com/user-attachments/assets/d366e99f-e582-4d33-8f77-778955794201" /><img width="1428" height="476" alt="image" src="https://github.com/user-attachments/assets/68ea8a6e-ec13-4496-8d23-29d1c840eb62" />
+<img width="1370" height="422" alt="image" src="https://github.com/user-attachments/assets/c101a6b3-85d2-4e7f-b34e-d37ddf0dfefa" /><img width="1395" height="453" alt="image" src="https://github.com/user-attachments/assets/e380c348-4107-4efe-84b8-00a9bf12da5c" />
+<img width="756" height="354" alt="image" src="https://github.com/user-attachments/assets/3556eeae-53fe-406e-a348-5e0e2fdf1bb8" />
+
 3.  Thực hiện các câu truy vấn SQL thông qua DuckDB:
     *   Liệt kê danh sách nhân viên.
+ <img width="739" height="167" alt="image" src="https://github.com/user-attachments/assets/5e8c599e-4db2-4008-b6df-12b0be7f7125" />
+
     *   Tính lương trung bình theo phòng ban.
+<img width="740" height="163" alt="image" src="https://github.com/user-attachments/assets/bd12d6d3-7972-4521-823b-9ffbf05b94f4" />
+
     *   Tìm kiếm sản phẩm tồn kho thấp.
-    *   Thống kê doanh số bán hàng.
+<img width="741" height="187" alt="image" src="https://github.com/user-attachments/assets/4848a726-f5a7-415f-88c0-903f2f58c8bf" />
+
+
+   
 
 ## 6. Gỡ Lỗi (Troubleshooting)
 Nếu gặp lỗi kết nối:
