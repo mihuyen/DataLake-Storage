@@ -12,7 +12,7 @@ Dự án này triển khai một hệ thống **Data Lake** lưu trữ dữ li�
 
 ```mermaid
 graph TD
-    Client[Python Client / DuckDB] -->|S3 Protocol| LB[MinIO Service (LoadBalancer)]
+    Client["Python Client / DuckDB"] -->|S3 Protocol| LB["MinIO Service (LoadBalancer)"]
     LB --> Pod0[MinIO Pod 0]
     LB --> Pod1[MinIO Pod 1]
     LB --> Pod2[MinIO Pod 2]
