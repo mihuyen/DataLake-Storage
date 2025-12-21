@@ -42,7 +42,7 @@ class DataLakeClient:
         
         # Initialize MinIO client
         self.minio_client = Minio(
-            self.minio_endpoint,
+            endpoint=self.minio_endpoint,
             access_key=self.access_key,
             secret_key=self.secret_key,
             secure=self.secure
@@ -81,8 +81,8 @@ class DataLakeClient:
             bool: True if successful, False otherwise
         """
         try:
-            if not self.minio_client.bucket_exists(bucket_name):
-                self.minio_client.make_bucket(bucket_name)
+            if not self.minio_client.bucket_exists(bucket_name=bucket_name):
+                self.minio_client.make_bucket(bucket_name=bucket_name)
                 logger.info(f"Bucket '{bucket_name}' created successfully")
                 return True
             else:
@@ -109,7 +109,7 @@ class DataLakeClient:
             self.create_bucket(bucket_name)
             
             # Upload file
-            self.minio_client.fput_object(bucket_name, object_name, csv_path)
+            self.minio_client.fput_object(bucket_name=bucket_name, object_name=object_name, file_path=csv_path)
             logger.info(f"File '{csv_path}' uploaded as '{object_name}' to bucket '{bucket_name}'")
             return True
         except S3Error as e:
@@ -138,11 +138,12 @@ class DataLakeClient:
             csv_data = csv_buffer.getvalue().encode('utf-8')
             
             # Upload to MinIO
+            # Upload to MinIO
             self.minio_client.put_object(
-                bucket_name, 
-                object_name, 
-                io.BytesIO(csv_data), 
-                len(csv_data),
+                bucket_name=bucket_name, 
+                object_name=object_name, 
+                data=io.BytesIO(csv_data), 
+                length=len(csv_data),
                 content_type='text/csv'
             )
             logger.info(f"DataFrame uploaded as '{object_name}' to bucket '{bucket_name}'")
@@ -163,7 +164,7 @@ class DataLakeClient:
             List[str]: List of object names
         """
         try:
-            objects = self.minio_client.list_objects(bucket_name, prefix=prefix, recursive=True)
+            objects = self.minio_client.list_objects(bucket_name=bucket_name, prefix=prefix, recursive=True)
             return [obj.object_name for obj in objects]
         except S3Error as e:
             logger.error(f"Error listing objects: {e}")

@@ -1,6 +1,4 @@
-"""
-Requirements file for Data Lake project
-"""
+
 
 # MinIO and S3 clients
 minio==7.2.7
