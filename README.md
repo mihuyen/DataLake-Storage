@@ -69,14 +69,16 @@ Script `upload_sample_data.py` sẽ thực hiện:
 1.  Tạo bucket `sample-data`.
 2.  Upload các file: `employees.csv`, `products.csv`, `orders.csv`.<img width="759" height="814" alt="image" src="https://github.com/user-attachments/assets/d366e99f-e582-4d33-8f77-778955794201" /><img width="1428" height="476" alt="image" src="https://github.com/user-attachments/assets/68ea8a6e-ec13-4496-8d23-29d1c840eb62" />
 <img width="1370" height="422" alt="image" src="https://github.com/user-attachments/assets/c101a6b3-85d2-4e7f-b34e-d37ddf0dfefa" /><img width="1395" height="453" alt="image" src="https://github.com/user-attachments/assets/e380c348-4107-4efe-84b8-00a9bf12da5c" />
-<img width="756" height="354" alt="image" src="https://github.com/user-attachments/assets/3556eeae-53fe-406e-a348-5e0e2fdf1bb8" />
+
 
 3.  Thực hiện các câu truy vấn SQL thông qua DuckDB:
-    *   Liệt kê danh sách nhân viên.
- <img width="739" height="167" alt="image" src="https://github.com/user-attachments/assets/5e8c599e-4db2-4008-b6df-12b0be7f7125" />
-
+    *   Liệt kê danh sách nhân viên. 
+<img width="756" height="354" alt="image" src="https://github.com/user-attachments/assets/3556eeae-53fe-406e-a348-5e0e2fdf1bb8" /> 
+  
     *   Tính lương trung bình theo phòng ban.
-<img width="740" height="163" alt="image" src="https://github.com/user-attachments/assets/bd12d6d3-7972-4521-823b-9ffbf05b94f4" />
+    
+<img width="739" height="167" alt="image" src="https://github.com/user-attachments/assets/5e8c599e-4db2-4008-b6df-12b0be7f7125" />
+
 
     *   Tìm kiếm sản phẩm tồn kho thấp.
 <img width="741" height="187" alt="image" src="https://github.com/user-attachments/assets/4848a726-f5a7-415f-88c0-903f2f58c8bf" />
