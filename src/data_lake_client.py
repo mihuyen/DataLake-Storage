@@ -60,14 +60,12 @@ class DataLakeClient:
         
     def _configure_duckdb_s3(self):
         """Configure DuckDB S3 settings"""
-        protocol = "https" if self.secure else "http"
-        endpoint_url = f"{protocol}://{self.minio_endpoint}"
-        
         self.duckdb_conn.execute(f"""
-            SET s3_endpoint='{endpoint_url}';
+            SET s3_endpoint='{self.minio_endpoint}';
             SET s3_access_key_id='{self.access_key}';
             SET s3_secret_access_key='{self.secret_key}';
             SET s3_use_ssl={'true' if self.secure else 'false'};
+            SET s3_url_style='path';
         """)
         
     def create_bucket(self, bucket_name: str) -> bool:
